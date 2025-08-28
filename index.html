@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अर्धनारीश्वर - वस्तुनिष्ठ प्रश्नोत्तरी</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .ad-container {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        h1, h2 {
+            color: #1a73e8;
+            text-align: center;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        #question-area {
+            min-height: 150px;
+            margin-bottom: 20px;
+        }
+
+        #question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .options label:hover {
+            background-color: #e8f0fe;
+        }
+        
+        .options input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: #1a73e8;
+        }
+        
+        .options label.selected {
+             background-color: #e8f0fe;
+             border-color: #1a73e8;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 12px;
+        }
+        
+        #navigation-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            color: #fff;
+            background-color: #1a73e8;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: #155ab3;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn#prev-btn {
+            background-color: #6c757d;
+        }
+        .nav-btn#prev-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #welcome-container, #results-container {
+            text-align: center;
+        }
+
+        #quiz-container, #results-container {
+            display: none;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        #progress-indicator {
+            font-weight: bold;
+            color: #555;
+        }
+
+        #score-breakdown {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 1.3em;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .correct-summary {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        .incorrect-summary {
+            color: #f44336;
+            font-weight: 600;
+        }
+        .unanswered-summary {
+            color: #6c757d;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ====== Top Ad Slot ====== -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '4b505c9273cf9161c278efee028f35e2',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/4b505c9273cf9161c278efee028f35e2/invoke.js"></script>
+    </div>
+
+    <!-- ====== Main Quiz Container ====== -->
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-container">
+            <h1>अर्धनारीश्वर - वस्तुनिष्ठ प्रश्नोत्तरी</h1>
+            <p>टेस्ट शुरू करने से पहले कृपया अपना नाम दर्ज करें।</p>
+            <input type="text" id="userName" placeholder="अपना नाम यहाँ लिखें">
+            <button class="nav-btn" id="start-btn" style="width: 100%;">क्विज़ शुरू करें</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-container">
+            <h2>कक्षा 12 | हिंदी पाठ - 4 "अर्धनारीश्वर"</h2>
+            <div id="question-area">
+                <!-- Current Question will be loaded here -->
+            </div>
+
+            <div id="navigation-area">
+                <button class="nav-btn" id="prev-btn">पिछला</button>
+                <span id="progress-indicator"></span>
+                <button class="nav-btn" id="next-btn">अगला</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-container">
+            <h2 id="result-heading">आपका परिणाम</h2>
+            <p id="score-text" style="font-size: 1.5em; font-weight: bold; text-align: center;"></p>
+            <div id="score-breakdown"></div>
+            <button class="nav-btn" id="retry-btn" style="margin-top:20px; width: 100%;">फिर से प्रयास करें</button>
+        </div>
+    </div>
+    
+    <!-- ====== Bottom Ad Slot ====== -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '4b505c9273cf9161c278efee028f35e2',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/4b505c9273cf9161c278efee028f35e2/invoke.js"></script>
+    </div>
+
+    <script>
+        const quizData = [
+            // Questions from the image
+            { question: "'अर्धनारीश्वर' निबंध के निबंधकार हैं?", options: ["रामधारी सिंह 'दिनकर'", "हजारी प्रसाद द्विवेदी", "रामचन्द्र शुक्ल", "जगदीशचन्द्र माथुर"], answer: "A" },
+            { question: "रामधारी सिंह 'दिनकर' की रचना है?", options: ["अर्धनारीश्वर", "रोज", "जूठन", "ओ सदानीरा"], answer: "A" },
+            { question: "ज्ञानपीठ पुरस्कार से सम्मानित रचना है?", options: ["उर्वशी", "रेणुका", "कुरुक्षेत्र", "इनमें से कोई नहीं"], answer: "C" },
+            { question: "अर्धनारीश्वर कल्पित रूप है?", options: ["राधा कृष्ण का", "शंकर और पार्वती का", "राम और सीता का", "गणेश और लक्ष्मी का"], answer: "B" },
+            { question: "दिनकर जी को निम्न में से कौन-सा पुरस्कार दिया गया था?", options: ["पद्म श्री", "पद्म भूषण", "पद्म विभूषण", "पद्म"], answer: "B" },
+            { question: "'अर्धनारीश्वर' शीर्षक पाठ हिंदी साहित्य की कौन विधा है?", options: ["रेखाचित्र", "निबंध", "जीवनी", "आत्मकथा"], answer: "B" },
+            { question: "'अर्धनारीश्वर' शीर्षक निबंध में शंकर और पार्वती का किस प्रकार का रूप वर्णित है?", options: ["आदर्श", "यथार्थ", "कल्पित", "वास्तविक"], answer: "C" },
+            { question: "रामधारी सिंह दिनकर किस विश्वविद्यालय में 'उपकुलपति' के पद पर रहे हैं?", options: ["भागलपुर विश्वविद्यालय", "राँची विश्वविद्यालय", "पटना विश्वविद्यालय", "पाटलिपुत्र विश्वविद्यालय"], answer: "A" },
+            { question: "रामधारी सिंह दिनकर का जन्म किस वर्ष हुआ था?", options: ["1916 ई.", "1908 ई.", "1904 ई.", "1905 ई."], answer: "B" },
+            { question: "रामधारी सिंह दिनकर की पहली कविता कब प्रकाशित हुई?", options: ["1924 ई. में", "1925 ई. में", "1922 ई. में", "1926 ई. में"], answer: "B" },
+            { question: "अपने जीवन के अंतिम दिनों में किसने नारीत्व की भी साधना की थी?", options: ["विनोबा भावे ने", "जयप्रकाश नारायण ने", "जवाहरलाल नेहरू ने", "महात्मा गाँधी ने"], answer: "D" },
+            { question: "दिनकर जी की पहली कविता पुस्तक 'प्रणभंग' जब प्रकाशित हुई, तब वे कितने वर्ष के थे?", options: ["20 वर्ष के", "21 वर्ष के", "24 वर्ष के", "26 वर्ष के"], answer: "B" },
+            // Additional 38 Questions
+            { question: "रामधारी सिंह दिनकर के पिता का क्या नाम था?", options: ["रवि सिंह", "मनरूप सिंह", "जय सिंह", "प्रकाश सिंह"], answer: "A" },
+            { question: "रामधारी सिंह दिनकर की माता का क्या नाम था?", options: ["श्यामवती देवी", "मनरूप देवी", "कलावती देवी", "प्रभावती देवी"], answer: "B" },
+            { question: "'संस्कृति के चार अध्याय' किसकी कृति है?", options: ["गुलाब दास", "हजारी प्रसाद द्विवेदी", "आचार्य शुक्ल", "रामधारी सिंह दिनकर"], answer: "D" },
+            { question: "दिनकर जी को किस कृति पर 'साहित्य अकादमी पुरस्कार' प्राप्त हुआ?", options: ["उर्वशी", "रश्मिरथी", "संस्कृति के चार अध्याय", "कुरुक्षेत्र"], answer: "C" },
+            { question: "दिनकर जी को किस कृति पर 'भारतीय ज्ञानपीठ पुरस्कार' प्राप्त हुआ?", options: ["उर्वशी", "प्रणभंग", "कुरुक्षेत्र", "संस्कृति के चार अध्याय"], answer: "A" },
+            { question: "दिनकर जी का निधन कब हुआ था?", options: ["22 अप्रैल, 1972", "23 अप्रैल, 1973", "24 अप्रैल, 1974", "25 अप्रैल, 1975"], answer: "C" },
+            { question: "दिनकर जी का जन्म बिहार के किस जिले में हुआ था?", options: ["समस्तीपुर", "बेगूसराय", "पटना", "भोजपुर"], answer: "B" },
+            { question: "दिनकर जी किस युग के कवि माने जाते हैं?", options: ["भारतेंदु युग", "द्विवेदी युग", "छायावादी युग", "छायावादोत्तर युग"], answer: "D" },
+            { question: "पुरुष जब नारी के गुण ले लेता है, तब वह क्या बन जाता है?", options: ["ईश्वर", "दानव", "राक्षस", "देवता"], answer: "D" },
+            { question: "पाठ के अनुसार, नारी जब नर के गुण सीखती है, तब उसे क्या कहा गया है?", options: ["देवी", "अप्सरा", "राक्षसी", "पुजारिन"], answer: "C" },
+            { question: "'जिस पुरुष में नारीत्व नहीं, वह ...... है।'", options: ["संपूर्ण", "अपूर्ण", "धूर्त", "अज्ञानी"], answer: "B" },
+            { question: "प्रेमचंद क्या थे?", options: ["गीतकार", "कथाकार", "फिल्मकार", "संगीतकार"], answer: "B" },
+            { question: "दिनकर जी ने बी.ए. ऑनर्स कब किया था?", options: ["1930 में", "1931 में", "1932 में", "1933 में"], answer: "C" },
+            { question: "कौन सी कृति रामधारी सिंह दिनकर की लिखी हुई नहीं है?", options: ["उर्वशी", "रश्मिरथी", "परशुराम की प्रतीक्षा", "साकेत"], answer: "D" },
+            { question: "'युद्ध और शांति की समस्या' पर लिखी गई काव्यकृति कौन-सी है?", options: ["नील कुसुम", "कुरुक्षेत्र", "द्वंद्वगीत", "रसवंती"], answer: "B" },
+            { question: "गांधारी कौन थी?", options: ["कृष्ण की माँ", "अर्जुन की माँ", "दुर्योधन की माँ", "बलराम की माँ"], answer: "C" },
+            { question: "कामिनी तो अपने साथ ...... की शांति लाती है।", options: ["दामिनी", "यामिनी", "गामिनी", "शामिनी"], answer: "B" },
+            { question: "रामधारी सिंह दिनकर को और किस नाम से जाना जाता है?", options: ["लोकनायक", "जननायक", "राष्ट्रकवि", "महाकवि"], answer: "C" },
+            { question: "'रश्मिरथी' के रचनाकार कौन हैं?", options: ["जयशंकर प्रसाद", "सुमित्रानंदन पंत", "सूर्यकांत त्रिपाठी 'निराला'", "रामधारी सिंह दिनकर"], answer: "D" },
+            { question: "पाठ के अनुसार, यदि पति 'विचार' है तो पत्नी क्या है?", options: ["बुद्धि", "समझ", "भावना", "तर्क"], answer: "C" },
+            { question: "'परशुराम की प्रतीक्षा' किसकी रचना है?", options: ["दिनकर", "जायसी", "तुलसीदास", "कबीरदास"], answer: "A" },
+            { question: "दिनकर के अनुसार, पुरुष रूपी वृक्ष की लता कौन है?", options: ["नारी", "कली", "पत्ती", "छाया"], answer: "A" },
+            { question: "'नारी तो हमहूँ करी...' यह पंक्ति किसने कही है?", options: ["सूरदास", "तुलसीदास", "रहीम", "कबीर"], answer: "D" },
+            { question: "दिनकर जी की पत्नी का नाम क्या था?", options: ["मनरूप देवी", "श्यामवती देवी", "प्रभावती देवी", "कलावती देवी"], answer: "B" },
+            { question: "'अर्धनारीश्वर' का प्रकाशन वर्ष क्या है?", options: ["1950", "1951", "1952", "1953"], answer: "C" },
+            { question: "दिनकर जी ने किस विश्वविद्यालय से बी.ए. ऑनर्स किया?", options: ["दिल्ली विश्वविद्यालय", "पटना विश्वविद्यालय", "मगध विश्वविद्यालय", "भागलपुर विश्वविद्यालय"], answer: "B" },
+            { question: "दिनकर जी के जन्म स्थान का नाम क्या है?", options: ["सिमरिया", "मनेर", "गुलेर", "लमही"], answer: "A" },
+            { question: "'रेणुका' किसकी रचना है?", options: ["जयप्रकाश नारायण", "मोहन राकेश", "रामधारी सिंह दिनकर", "बालकृष्ण भट्ट"], answer: "C" },
+            { question: "नर और नारी एक ही द्रव्य की ढली दो ...... हैं।", options: ["मूर्तियाँ", "चित्र", "प्रतिमाएँ", "कृतियाँ"], answer: "C" },
+            { question: "किसने कहा कि 'जब नारी पुरुष के गुण सीखती है तो वह कुलटा हो जाती है'?", options: ["दिनकर ने", "रवींद्रनाथ ने", "प्रेमचंद ने", "महात्मा गाँधी ने"], answer: "C" },
+            { question: "संसार में आज पुरुष और स्त्री क्या हैं?", options: ["मित्र", "एक समान", "सर्वत्र पुरुष पुरुष और स्त्री स्त्री है", "प्रतिद्वंद्वी"], answer: "C" },
+            { question: "दिनकर जी राज्यसभा के सांसद कब रहे?", options: ["1950-1960", "1952-1964", "1954-1965", "1955-1966"], answer: "B" },
+            { question: "दिनकर जी की मृत्यु कहाँ हुई थी?", options: ["दिल्ली", "पटना", "लखनऊ", "मद्रास (चेन्नई)"], answer: "D" },
+            { question: "पाठ के अनुसार, यदि संधि-वार्ता कुंती और गांधारी के बीच हुई होती तो क्या होता?", options: ["कौरव जीत जाते", "पांडव हार जाते", "महाभारत का युद्ध नहीं होता", "कुछ भी नहीं बदलता"], answer: "C" },
+            { question: "'प्रत्येक पत्नी अपने पति को बहुत कुछ उसी दृष्टि से देखती है जिस दृष्टि से लता अपने वृक्ष को देखती है' - यह किस पाठ की पंक्ति है?", options: ["रोज", "सिपाही की माँ", "अर्धनारीश्वर", "जूठन"], answer: "C" },
+            { question: "'हुंकार' किसकी रचना है?", options: ["दिनकर", "गुलेरी", "भगत सिंह", "मलयज"], answer: "A" }
+        ];
+
+        // --- DOM Element References ---
+        const welcomeContainer = document.getElementById('welcome-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const retryBtn = document.getElementById('retry-btn');
+
+        const questionArea = document.getElementById('question-area');
+        const scoreText = document.getElementById('score-text');
+        const scoreBreakdown = document.getElementById('score-breakdown');
+        const userNameInput = document.getElementById('userName');
+        const resultHeading = document.getElementById('result-heading');
+        const progressIndicator = document.getElementById('progress-indicator');
+        
+        // --- State Variables ---
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let currentUserName = '';
+
+        // --- Functions ---
+        function showQuestion(index) {
+            const questionData = quizData[index];
+            let questionHTML = `<div id="question-text">${index + 1}. ${questionData.question}</div>
+                                <div class="options">`;
+            
+            questionData.options.forEach((option, i) => {
+                const optionLetter = String.fromCharCode(65 + i);
+                const isChecked = userAnswers[index] === optionLetter ? 'checked' : '';
+                questionHTML += `<label>
+                    <input type="radio" name="q${index}" value="${optionLetter}" ${isChecked}>
+                    <span>(${optionLetter}) ${option}</span>
+                </label>`;
+            });
+            
+            questionHTML += `</div>`;
+            questionArea.innerHTML = questionHTML;
+
+            progressIndicator.innerText = `प्रश्न ${index + 1} / ${quizData.length}`;
+            prevBtn.classList.toggle('hidden', index === 0);
+            nextBtn.innerText = (index === quizData.length - 1) ? 'क्विज़ सबमिट करें' : 'अगला';
+            
+            document.querySelectorAll(`input[name="q${index}"]`).forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    document.querySelectorAll(`#question-area .options label`).forEach(label => label.classList.remove('selected'));
+                    e.target.parentElement.classList.add('selected');
+                });
+            });
+
+            if (userAnswers[index]) {
+                const selectedRadio = document.querySelector(`input[name="q${index}"][value="${userAnswers[index]}"]`);
+                if (selectedRadio) selectedRadio.parentElement.classList.add('selected');
+            }
+        }
+        
+        function saveAnswer() {
+            const selectedOption = document.querySelector(`input[name="q${currentQuestionIndex}"]:checked`);
+            if (selectedOption) userAnswers[currentQuestionIndex] = selectedOption.value;
+        }
+
+        function startQuiz() {
+            currentUserName = userNameInput.value.trim();
+            if (currentUserName === "") {
+                alert("कृपया अपना नाम दर्ज करें!");
+                return;
+            }
+            
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            
+            welcomeContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            
+            showQuestion(currentQuestionIndex);
+        }
+
+        function showResults() {
+            let score = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach((item, index) => {
+                if (userAnswers[index] === null) {
+                    unansweredCount++;
+                } else if (userAnswers[index] === item.answer) {
+                    score++;
+                }
+            });
+
+            const incorrectCount = quizData.length - score - unansweredCount;
+
+            resultHeading.innerText = `बहुत बढ़िया, ${currentUserName}!`;
+            scoreText.innerText = `आपका कुल स्कोर: ${quizData.length} में से ${score}`;
+            
+            scoreBreakdown.innerHTML = `
+                <span class="correct-summary">✓ सही: <strong>${score}</strong></span>
+                <span class="incorrect-summary">✗ गलत: <strong>${incorrectCount}</strong></span>
+                <span class="unanswered-summary">? छोड़े गए: <strong>${unansweredCount}</strong></span>
+            `;
+
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+        }
+
+        // --- Event Listeners ---
+        startBtn.addEventListener('click', startQuiz);
+
+        nextBtn.addEventListener('click', () => {
+            saveAnswer();
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            } else {
+                showResults();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            saveAnswer();
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        });
+
+        retryBtn.addEventListener('click', () => {
+            resultsContainer.style.display = 'none';
+            welcomeContainer.style.display = 'block';
+            userNameInput.value = '';
+        });
+
+    </script>
+</body>
+</html>
